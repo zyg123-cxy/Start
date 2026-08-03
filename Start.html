@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星巴克</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f2f0eb;
+        }
+
+        header {
+            background-color: #00704A;
+            color: white;
+            height: 80px;
+            line-height: 80px;
+            text-align: left 50px;
+            font-size: 10px;
+            font-family: Arial, sans-serif;
+        }
+
+        .content {
+            display: flex;
+           
+            width: 70%;
+            font-family: Arial, sans-serif;
+            min-height: 120px;
+            margin: 0 auto;
+
+        }
+
+        .left-nav {
+
+            width: 60%;
+            height: 120px;
+           
+            padding-left: 160px;
+            background-image: url(logo.png);
+            background-repeat: no-repeat;
+            background-position: left 20px top 0px;
+            text-align: left 150px;
+            line-height: 150px;
+        }
+
+        li {
+            display: inline;
+            margin-right: 10px;
+            background-color: #e2c897;
+            padding: 8px 8px;
+            border-radius: 0px;
+        }
+
+        a {
+            color: #0a7336;
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .right-content {
+            display: flex;
+            display: inline-block;
+            width: 30%;
+            height: 120px;
+            padding-right: 40px;
+            text-align: right;
+        }
+
+        input{
+            background: url(icon-search.svg) right no-repeat;
+        }
+        button {
+            border-radius: 45%;
+            padding: 6px;
+            border: 1px solid rgb(15, 103, 15);
+            color: #0a7336;
+            
+           
+        }
+
+        #dl {
+            background-color: #00704A;
+            color: rgb(255, 255, 255);
+        }
+
+        .main {
+            height: 880px;
+            width: 70%;
+            display: flex;
+            /* 弹性盒实现左右并排 */
+            gap: 20px;
+            /* 左右两块中间的间距 */
+            align-items: stretch;
+            /* 左右高度自动相等，右侧通高匹配左侧两块总高 */
+            margin: 0 auto;
+            position: relative;
+
+        }
+
+        .left-box {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            /* 左上方文字块 和 左下方饮品块 的上下间距 */
+            width: 420px;
+            /* 左侧固定窄宽度，可自行调整 */
+            
+        }
+
+        #right {
+            flex: 1;
+            /* 自动占满剩余宽度，实现左窄右宽 */
+            background: #f3eed9;
+            /* 浅米色背景匹配原图 */
+            padding: 24px;
+            border-radius: 8px;
+            background: url(background.gif);
+            
+        }
+
+        #left1,
+        #left2 {
+            background: #f3eed9;
+            padding: 24px;
+            border-radius: 8px;
+             background: url(background.gif);
+        }
+
+        h2 {
+            color: #278841;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #7d571f;
+        }
+
+        /* ========== 饮品4图2×2网格排版（修复卡片错乱问题） ========== */
+        .card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* 两列等分 */
+            gap: 16px;
+            /* 图片之间间距 */
+            margin-top: 16px;
+        }
+       /* 图片容器统一尺寸 */
+        .card>div {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            /* 图片正方形，和原图比例一致 */
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* 图片不变形填满容器 */
+        }
+          h2 {
+            color: #278841;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+        h4 {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #222;
+        }
+
+        /* ========== 饮品4图2×2网格排版（修复卡片错乱问题） ========== */
+        .card {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 两列等分 */
+            gap: 16px; /* 图片之间间距 */
+            margin-top: 16px;
+        }
+        /* 图片容器统一尺寸 */
+        .card > div {
+            width: 100%;
+            aspect-ratio: 1 / 1; /* 图片正方形，和原图比例一致 */
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 图片不变形填满容器 */
+        }
+            .article-item {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ba8445;
+            padding-bottom: 20px;
+        }
+        .article-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .article-date {
+            font-weight: bold;
+            margin: 8px 0 10px;
+            display: block;
+            color: #8e5e04;
+        }
+        .article-desc {
+            line-height: 1.7;
+            font-size: 15px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+        .article-coffee {
+            margin-top: 30px;
+            color: #333;
+            font-weight: 700;
+        }
+        .article-foot {
+            text-align: right;
+            font-size: 13px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+      
+        footer {
+            margin-top: 0px;
+            background-color: #723f0b;
+            color: white;
+            height: 60px;
+            line-height: 60px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+    <header>
+        <h1>欢迎来到星巴克</h1>
+    </header>
+    <div class="content">
+
+        <div class="left-nav">
+
+
+            <ul>
+                <li><a href="#">主页</a></li>
+                <li><a href="#">咖啡及文化</a></li>
+                <li><a href="#">饮品及美食</a></li>
+                <li><a href="#">星享俱乐部</a></li>
+                <li><a href="#">在线订阅</a></li>
+            </ul>
+        </div>
+        <div class="right-content">
+            <input type="text" placeholder="搜索门店" style="margin-top: 20px; padding: 5px; width: 200px;">
+            <button id="dl">登录</button>
+            <button>注册</button>
+        </div>
+    </div>
+    <div class="main">
+        <div class="left-box">
+            <div id="left1">
+                <h2>开启您的星享之旅</h2>
+                <h4>星享卡会员光顾星巴克时可累积星星，兑换好礼！
+                    每累积消费50元可获赠一颗星星。星星越多，好礼越多哦！点击这里开启您的星享惊喜之旅！
+                </h4>
+            </div>
+
+            <div id="left2">
+                <h2>星巴克饮品</h2>
+                <div class="card">
+                    <div id="one">
+                        <img src="caffe-1.jpg" alt="美式咖啡">
+                    </div>
+                    <div id="two">
+                        <img src="caffe-2.jpg" alt="卡布奇诺">
+                    </div>
+                    <div id="three">
+                        <img src="caffe-3.jpg" alt="拿铁">
+                    </div>
+                    <div id="four">
+                        <img src="caffe-4.jpg" alt="摩卡">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧通栏文章区 -->
+        <div id="right">
+            <div class="article-item">
+                <h2>家庭咖啡作坊帮助孩子们上大学</h2>
+                <span class="article-date">2015年6月30日</span>
+                <p class="article-desc">坎得利亚·塔拉兹是哥斯达黎加的一所家庭合作社，由哥斯达黎加最早成立的“微型作坊”发展而来，其目的是为了控制其出产的咖啡豆品质。</p>
+                <p class="article-desc">他们获得了成功并最终得到了星巴克的垂青，这不仅改善了桑切斯一家的生活质量，而且他们现在已经有能力为子女上大学，接受更好的教育。</p>
+                <p class="article-coffee">该地出产的咖啡：星巴克家常咖啡豆，浓缩烘焙，优肯综合咖啡豆</p>
+                <div class="article-foot">阅读(100) 评论(2)</div>
+            </div>
+
+            <div class="article-item">
+                <h2>部落与商业文化的有机融合有助社区发展</h2>
+                <span class="article-date">2015年5月20日</span>
+                <p class="article-desc">
+                    2002年，比尔贾纳接手了395英亩的奇甲巴庄园，这个原本已经被荒废的地方，如今却已经成为国际知名的咖啡生产地，因其出产的咖啡品质优异，继而成为了星巴克的供应商。</p>
+                <p class="article-desc">在这个过程中，比尔积极投身于社区发展，同时也为原住民提供了工作机会。</p>
+                <p class="article-coffee">该地出产的咖啡：浓缩烘焙，祥龙咖啡豆</p>
+                <div class="article-foot">阅读(100) 评论(2)</div>
+            </div>
+
+            <div class="article-item">
+                <h2>咖啡为这个新国家的种植户带来发展的希望</h2>
+                <span class="article-date">2015年3月29日</span>
+                <p class="article-desc">
+                    东帝汶，既是世界上最晚建立国家之一，亦是最贫穷的国家之一。然而其出产独特咖啡为成千上万依靠单一经济作物生活的农户带来了新希望。一个拥有17,000名成员的农户协作社正在和星巴克合作，为咖啡种植者争取更高的产品收购价的同时也为其社区提供基本的医疗服务。
+                </p>
+                <p class="article-coffee">该地出产的咖啡：TimorLorosa'e（核心咖啡只在澳大利亚销售）</p>
+                <div class="article-foot">阅读(100) 评论(2)</div>
+            </div>
+        </div>
+
+    </div>
+    <footer>
+        <p>&copy; 2026 星巴克公司版权所有 </p>
+    </footer>
+</body>
+
+</html>
